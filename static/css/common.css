@@ -1,0 +1,26 @@
+/* ==========================================================================
+   VIGÍA — ESTILOS COMUNES COMPARTIDOS (index.html & tracker.html)
+   ========================================================================== */
+
+/* Soporte de notch y áreas seguras para Android APK e iOS */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* Eliminación de highlight táctil nativo en WebViews y navegadores móviles */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollbar oculta transversal */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

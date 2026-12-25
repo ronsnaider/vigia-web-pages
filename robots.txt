@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /landing
+Allow: /guia
+Allow: /login
+Allow: /legal/privacy
+Allow: /legal/terms
+Allow: /assets/
+Allow: /static/
+Disallow: /admin
+Disallow: /api/
+Disallow: /ws/
+
+Sitemap: https://vigia.vigiatracker.com/sitemap.xml
+Sitemap: https://vigiatracker.com/sitemap.xml

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad, RGPD y Eliminación de Datos — Vigía Tracker</title>
+  <meta name="description" content="Política de Privacidad oficial de Vigía Tracker (JCRF Tech Solutions) conforme al RGPD europeo (UE 2016/679) y LOPDGDD. Tus datos familiares te pertenecen." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vigia.vigiatracker.com/legal/privacy" />
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-full bg-slate-950 text-slate-100 font-sans p-4 md:p-8 flex justify-center selection:bg-blue-600 selection:text-white">
+  <div class="w-full max-w-3xl bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl space-y-8 my-6">
+    
+    <div class="flex items-center gap-3 border-b border-slate-800 pb-5">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-2xl">
+        🔒
+      </div>
+      <div>
+        <h1 class="text-2xl font-black text-white">Política de Privacidad y Protección de Datos</h1>
+        <p class="text-xs text-slate-400">Reglamento General de Protección de Datos (RGPD UE 2016/679) • LOPDGDD 3/2018</p>
+      </div>
+    </div>
+
+    <div class="space-y-6 text-sm text-slate-300 leading-relaxed">
+      
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <span>1.</span> Principio de Minimización y Proporcionalidad
+        </h2>
+        <p>
+          En Vigía aplicamos una rigurosa política de minimización de datos personales: solo se procesa la información estrictamente necesaria para garantizar la geolocalización de seguridad del menor y el auxilio ante emergencias.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <span>2.</span> Régimen Estricto de Audio: Escucha Directa Volátil vs. Custodia Local Solo en Emergencias
+        </h2>
+        <p>
+          Conforme a las directrices de la Agencia Española de Protección de Datos (AEPD), el Reglamento General de Protección de Datos (RGPD), la LOPDGDD y los artículos 197 y 197 ter del Código Penal relativos al secreto de las comunicaciones:
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-400">
+          <li><strong>Escucha en Directo Ordinaria (Sin Emergencia Activa — Cero Grabación):</strong> Cuando no existe alerta SOS ni caída activa, la escucha ambiental fluye exclusivamente en tiempo real por memoria volátil (WebSocket o canal P2P UDP cifrado extremo a extremo ECDH-256). <strong>Nunca se graba ni se almacena archivo de audio alguno, ni en el servidor ni en el dispositivo del tutor</strong>. Asimismo, permanece bloqueada técnicamente dentro de recintos escolares protegidos.</li>
+          <li><strong>Audios de Emergencia (Solo bajo Alerta SOS, Caída o Desvío Crítico Activo):</strong> Únicamente cuando existe una situación de auxilio real calificada puede generarse un fragmento SOS (15 s) o conservarse el flujo directo de emergencia mientras dure la alerta.</li>
+          <li><strong>Cero Archivo Permanente en los Servidores de Vigía:</strong> El desarrollador y los servidores centrales <strong>no almacenan, conservan, consultan ni compilan ningún historial de grabaciones de audio</strong>. Si fuese necesario retransmitir un fragmento SOS por indisponibilidad directa P2P, el servidor actúa exclusivamente como relé técnico volátil que se autodestruye de forma automática e irrevocable en un máximo de <strong>15 minutos</strong> (y excluido de copias de seguridad en la nube).</li>
+          <li><strong>Custodia Local Exclusiva en el Dispositivo del Padre/Tutor:</strong> Los audios generados bajo emergencia SOS/caída se archivan <strong>únicamente de forma local en el almacenamiento privado del teléfono o navegador del tutor legal</strong>. Solo el tutor ostenta el dominio exclusivo sobre dichos archivos locales para escucharlos, exportarlos ante el 112 o Fuerzas y Cuerpos de Seguridad por interés vital (Art. 6.1.d RGPD) o eliminarlos de forma individual o masiva en cualquier momento.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <span>3.</span> Arquitectura Cero-Datos en Servidor, Buzón Efímero E2E y Custodia Familiar
+        </h2>
+        <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-400">
+          <li><strong>Custodia Local en el Móvil del Tutor:</strong> Las ubicaciones GPS, geocercas, rutas seguras, recordatorios de medicación y audios de voz de calma se almacenan exclusivamente en la base de datos local privada del teléfono del padre o madre/tutor, junto con copias cifradas opcionales <code>.vigia</code> (AES-256-GCM) que el propio usuario guarda en su cuenta personal de Google Drive.</li>
+          <li><strong>Datos Mínimos en los Servidores de Vigía:</strong> El servidor central conserva únicamente el correo/cuenta del usuario, el estado de suscripción y una huella técnica antifraude de dispositivo de prueba gratuita (<em>Art. 6.1.b y 6.1.f RGPD</em>).</li>
+          <li><strong>Buzón Temporal Autodestructible (Sincronización Padre ↔ Madre ↔ Menor):</strong> Cuando un dispositivo familiar está desconectado temporalmente, los cambios cifrados extremo a extremo pueden transitar por el buzón temporal, autodestruyéndose <strong>de inmediato al entregarse (✓✓) o en un máximo improrrogable de 72 horas</strong>.</li>
+          <li><strong>Diagnóstico Técnico de Soporte (Solo bajo Incidencia):</strong> Si una familia solicita soporte técnico por un fallo recurrente, la app envía una Caja Negra técnica temporal que se <strong>purga automáticamente a las 72 horas o al cerrarse el ticket de soporte</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <span>4.</span> Derechos ARCO / RGPD y Responsabilidad de Custodia Local
+        </h2>
+        <p>
+          Cualquier usuario o titular legal puede ejercer sus derechos de acceso, rectificación, supresión inmediata ("derecho al olvido") o portabilidad solicitando la baja de su cuenta o eliminando los dispositivos desde el panel de control. Respecto a las grabaciones de emergencia guardadas localmente en su propio dispositivo, el tutor puede configurar la retención automática (Manual, 7, 30 o 90 días) o pulsar <em>"Eliminar todas"</em> en cualquier momento; la desinstalación de la app destruye íntegramente el almacén privado local. El tutor asume la exclusiva responsabilidad legal de custodiar y limitar su uso al deber de protección familiar (Art. 154 CC / Art. 2.2.c RGPD), quedando prohibida cualquier cesión o difusión ilícita a terceros no autorizados.
+        </p>
+      </section>
+
+    </div>
+
+    <div class="pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-500">
+      <a href="/" class="text-blue-400 hover:text-blue-300 transition underline">← Volver al Panel de Control</a>
+      <a href="/legal/terms" class="text-slate-400 hover:text-slate-300 transition underline">Términos de Servicio</a>
+    </div>
+
+  </div>
+</body>
+</html>

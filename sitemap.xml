@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://vigia.vigiatracker.com/</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vigia.vigiatracker.com/assets/projects/presentacion_poster.jpg</image:loc>
+      <image:title>Vigía Tracker — Localizador GPS Familiar 3D en Tiempo Real</image:title>
+      <image:caption>Mapa 3D en relieve, rutas escolares seguras, geocercas poligonales y botón SOS familiar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vigia.vigiatracker.com/assets/capturas/v45/01_mapa_3d_tiempo_real.jpg</image:loc>
+      <image:title>Mapa 3D en Tiempo Real y Estado Familiar Vigía v4.5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vigia.vigiatracker.com/assets/capturas/v45/02_rutas_escolares_seguras.jpg</image:loc>
+      <image:title>Rutas Escolares Seguras y Pasillos Verdes Vigía Tracker</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vigia.vigiatracker.com/assets/capturas/v45/03_zonas_poligonales_3d.jpg</image:loc>
+      <image:title>Geocercas y Zonas Poligonales 3D a Medida</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://vigia.vigiatracker.com/assets/projects/presentacion_poster.jpg</video:thumbnail_loc>
+      <video:title>Presentación Oficial Vigía Tracker 3D — Localizador Familiar GPS</video:title>
+      <video:description>Demostración del mapa 3D en relieve, rutas escolares seguras, geocercas poligonales, alarma SOS, detector de caídas y Avatar Vigía.</video:description>
+      <video:content_loc>https://vigia.vigiatracker.com/assets/videos/presentacion_vigia_simbolo.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/i6FqjCz0r8A</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vigia.vigiatracker.com/guia</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vigia.vigiatracker.com/login</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vigia.vigiatracker.com/legal/privacy</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigia.vigiatracker.com/legal/terms</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
