@@ -911,10 +911,9 @@ function copyChildApkDownloadLink() {
 
 function shareChildApkWhatsapp() {
   hapticFeedback();
-  const famCode = state.familyId || 'familia_juan';
-  const apkUrl = `${window.location.origin}/download/tracker`;
-  const shortCode = (document.getElementById('inviteChildShortPairCode')?.textContent || '').trim();
-  const msg = `Hola, descarga la aplicación oficial Vigía Tracker para tu teléfono desde este enlace:\n${apkUrl}\n\nUna vez instalada, introduce el Código de Seguridad de 6 letras: ${shortCode}`;
+  const uriToShare = (window._latestChildP2pUri || `${window.location.origin}/download/tracker`).trim();
+  const shortTag = (document.getElementById('inviteChildShortPairCode')?.textContent || '').trim();
+  const msg = `🛡️ Vinculación Vigía (${shortTag || 'P2P'}):\nAbre Vigía en el móvil del menor y escanea el QR o pega este código completo:\n${uriToShare}`;
   const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
   window.open(waUrl, '_blank');
 }
@@ -1021,6 +1020,16 @@ function _buildServerlessPairUri(famCode, devName, role = 'child') {
   );
 }
 
+function _extractPairKeyTag(uri, famCode) {
+  try {
+    const m = String(uri || '').match(/[?&]k=([^&]+)/);
+    if (m && m[1]) {
+      return decodeURIComponent(m[1]).replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
+    }
+  } catch (_) {}
+  return _getOrCreateLocalP2pSecretB64Url(famCode).replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
+}
+
 async function renderFamilyQrCode() {
   const reqSeq = ++_familyQrReqSeq;
   const famCode = state.familyId || 'familia_juan';
@@ -1068,33 +1077,33 @@ async function renderFamilyQrCode() {
 
   if (isServerlessP2p) {
     window._latestChildP2pUri = childApkUrl;
-    const keyTag = _getOrCreateLocalP2pSecretB64Url(famCode).slice(0, 6).toUpperCase();
+    const keyTag = _extractPairKeyTag(childApkUrl, famCode);
     if (childShortCodeEl) childShortCodeEl.textContent = `P2P-${keyTag}`;
     if (childStepCode) childStepCode.textContent = 'Escanea el QR o copia el enlace P2P';
   }
 
-  // 1. QR P2P E2E Sin Servidor para Vincular al Hijo/Menor
+  // 1. QR P2P E2E Sin Servidor para Vincular al Hijo/Menor (CorrectLevel.L = cuadros grandes fáciles de escanear)
   if (childContainer) {
     childContainer.innerHTML = '';
     try {
       if (typeof QRCode !== 'undefined') {
         new QRCode(childContainer, {
           text: childApkUrl,
-          width: 170,
-          height: 170,
+          width: 185,
+          height: 185,
           colorDark: '#0f172a',
           colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
+          correctLevel: QRCode.CorrectLevel.L
         });
       } else {
-        childContainer.innerHTML = `<div class="p-3 text-xs text-slate-600 text-center">Usa el botón inferior para copiar el enlace P2P.</div>`;
+        childContainer.innerHTML = `<div class="p-3 text-xs text-slate-600 text-center">Usa el código visible inferior para vincular.</div>`;
       }
     } catch (e) {
       console.warn('QRCode error for child APK:', e);
-      childContainer.innerHTML = `<div class="p-3 text-xs text-slate-600 text-center">Usa el botón inferior para copiar el enlace P2P.</div>`;
+      childContainer.innerHTML = `<div class="p-3 text-xs text-slate-600 text-center">Usa el código visible inferior para vincular.</div>`;
     }
 
-    // Añadir botones de ayuda P2P v2 sin servidor justo debajo del QR
+    // Mostrar código P2P completo VISIBLE en pantalla + botones de copiar / activar
     const parentWrap = childContainer.parentElement;
     if (parentWrap) {
       const oldBar = document.getElementById('p2pV2ActionHelperBar');
@@ -1103,22 +1112,27 @@ async function renderFamilyQrCode() {
       bar.id = 'p2pV2ActionHelperBar';
       bar.className = 'w-full mt-2 flex flex-col gap-1.5';
       bar.innerHTML = `
+        <div class="text-[10px] font-bold text-[#54483B] text-left">🔑 Código P2P completo (visible y listo para copiar):</div>
+        <input id="childP2pUriVisibleInput" type="text" readonly class="w-full bg-white border border-[#D5C7B3] rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-[#2C251E] select-all" />
         <button type="button" id="btnCopyChildP2pUri" class="w-full py-1.5 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">
-          📋 Copiar enlace P2P del hijo
+          📋 Copiar código P2P del hijo
         </button>
         <button type="button" id="btnActivateParentP2pKey" class="w-full py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">
           📲 Activar clave P2P en este móvil (Tutor)
         </button>
         <div class="text-[10px] text-[#6B5E4E] text-center leading-tight">
-          Si actualizaste desde una versión anterior: pulsa el botón verde, pega el código copiado y luego escanea el QR superior desde el móvil de tu hijo.
+          1) Pulsa el botón verde y pega la clave copiada en este móvil.<br/>
+          2) Escanea el QR de arriba (o pega el código) en el móvil del menor.
         </div>
       `;
       parentWrap.appendChild(bar);
+      const visInp = document.getElementById('childP2pUriVisibleInput');
+      if (visInp) visInp.value = childApkUrl;
       const copyBtn = document.getElementById('btnCopyChildP2pUri');
       if (copyBtn) {
         copyBtn.onclick = () => {
           if (typeof safeCopyClipboardText === 'function') {
-            safeCopyClipboardText(childApkUrl, '🔗 Enlace P2P del hijo copiado');
+            safeCopyClipboardText(childApkUrl, '🔗 Código P2P del hijo copiado');
           }
         };
       }
@@ -1126,7 +1140,7 @@ async function renderFamilyQrCode() {
       if (actBtn) {
         actBtn.onclick = async () => {
           if (typeof safeCopyClipboardText === 'function') {
-            await safeCopyClipboardText(parentPairUrl, '🔑 Clave P2P copiada: pégala en el cuadro que se abrirá ahora');
+            await safeCopyClipboardText(parentPairUrl, '🔑 Clave de tutor copiada: pégala en el cuadro que se abrirá ahora');
           }
           if (window.VigiaNative && typeof window.VigiaNative.openQrScanner === 'function') {
             window.VigiaNative.openQrScanner('parent');
@@ -1146,11 +1160,11 @@ async function renderFamilyQrCode() {
       if (typeof QRCode !== 'undefined') {
         new QRCode(parentContainer, {
           text: inviteUrl,
-          width: 170,
-          height: 170,
+          width: 185,
+          height: 185,
           colorDark: '#0f172a',
           colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
+          correctLevel: QRCode.CorrectLevel.L
         });
       } else {
         parentContainer.innerHTML = `<div class="p-3 text-xs text-slate-600 text-center">Comparte el enlace de invitación inferior.</div>`;
@@ -1158,6 +1172,32 @@ async function renderFamilyQrCode() {
     } catch (e) {
       console.warn('QRCode library error:', e);
       parentContainer.innerHTML = `<div class="p-3 text-xs text-slate-600 text-center">Comparte el enlace de invitación inferior.</div>`;
+    }
+    const pWrap = parentContainer.parentElement;
+    if (pWrap) {
+      const oldPBar = document.getElementById('p2pV2ParentHelperBar');
+      if (oldPBar) oldPBar.remove();
+      const pbar = document.createElement('div');
+      pbar.id = 'p2pV2ParentHelperBar';
+      pbar.className = 'w-full mt-2 flex flex-col gap-1.5';
+      pbar.innerHTML = `
+        <div class="text-[10px] font-bold text-[#54483B] text-left">🔑 Código P2P de Tutor (visible y listo para copiar):</div>
+        <input id="parentP2pUriVisibleInput" type="text" readonly class="w-full bg-white border border-[#D5C7B3] rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-[#2C251E] select-all" />
+        <button type="button" id="btnCopyParentP2pUri" class="w-full py-1.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold shadow-sm transition cursor-pointer">
+          📋 Copiar código P2P de tutor
+        </button>
+      `;
+      pWrap.appendChild(pbar);
+      const pvInp = document.getElementById('parentP2pUriVisibleInput');
+      if (pvInp) pvInp.value = inviteUrl;
+      const pvBtn = document.getElementById('btnCopyParentP2pUri');
+      if (pvBtn) {
+        pvBtn.onclick = () => {
+          if (typeof safeCopyClipboardText === 'function') {
+            safeCopyClipboardText(inviteUrl, '🔑 Código P2P de tutor copiado');
+          }
+        };
+      }
     }
   }
 }
@@ -1889,7 +1929,7 @@ async function _executeGeneratePairQrUrl() {
   }
 
   if (shortCodeEl) {
-    const keyTag = _getOrCreateLocalP2pSecretB64Url(fam).slice(0, 6).toUpperCase();
+    const keyTag = _extractPairKeyTag(url, fam);
     shortCodeEl.textContent = shortCode || `P2P-${keyTag}`;
   }
   if (input) input.value = url;
@@ -1905,11 +1945,11 @@ async function _executeGeneratePairQrUrl() {
     if (window.QRCode) {
       qrPairInstance = new QRCode(qrBox, {
         text: url,
-        width: 140,
-        height: 140,
+        width: 185,
+        height: 185,
         colorDark: '#0f172a',
         colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
+        correctLevel: QRCode.CorrectLevel.L
       });
     }
   }
